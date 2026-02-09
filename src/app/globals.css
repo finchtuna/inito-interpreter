@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 330 20% 98%;
+    --foreground: 240 10% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 15%;
+    --primary: 262 50% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 330 30% 95%;
+    --secondary-foreground: 262 50% 40%;
+    --muted: 330 15% 95%;
+    --muted-foreground: 240 5% 45%;
+    --accent: 174 50% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 330 15% 90%;
+    --input: 330 15% 90%;
+    --ring: 262 50% 55%;
+    --chart-1: 262 50% 55%;
+    --chart-2: 174 50% 45%;
+    --chart-3: 330 50% 65%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 200 60% 50%;
+    --radius: 0.75rem;
+  }
+  .dark {
+    --background: 240 10% 5%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 8%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 262 50% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 262 30% 15%;
+    --secondary-foreground: 262 50% 80%;
+    --muted: 240 10% 15%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 174 50% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 10% 15%;
+    --input: 240 10% 15%;
+    --ring: 262 50% 60%;
+    --chart-1: 262 50% 60%;
+    --chart-2: 174 50% 50%;
+    --chart-3: 330 50% 70%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 200 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Print styles — clean report output */
+@media print {
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  /* Expand all report sections for print */
+  [aria-expanded] {
+    pointer-events: none;
+  }
+}
