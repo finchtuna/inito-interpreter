@@ -107,22 +107,74 @@ function SelectField({ options, value, onChange, placeholder, id }) {
   );
 }
 
+function isFiniteNumber(value) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed);
+}
+
 function validate(form) {
   const errors = {};
   if (!form.name.trim()) errors.name = 'Name is required';
+  if (form.name.trim().length > 80) errors.name = 'Name must be 80 characters or less';
   if (!form.age) {
     errors.age = 'Age is required';
+  } else if (!isFiniteNumber(form.age)) {
+    errors.age = 'Please enter a valid age';
   } else if (Number(form.age) < 14 || Number(form.age) > 60) {
     errors.age = 'Please enter an age between 14 and 60';
   }
   if (!form.cycleRegularity) errors.cycleRegularity = 'Please select your cycle regularity';
   if (!form.lmpDate) errors.lmpDate = 'Last menstrual period date is required';
+  if (form.lmpDate) {
+    const lmp = new Date(form.lmpDate);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (Number.isNaN(lmp.getTime()) || lmp > today) {
+      errors.lmpDate = 'Please enter a valid LMP date that is not in the future';
+    }
+  }
   if (!form.ttcDuration) errors.ttcDuration = 'Please select how long you\'ve been TTC';
   if (!form.primaryConcern.trim()) {
     errors.primaryConcern = 'Please describe your primary concern or question';
+  } else if (form.primaryConcern.trim().length > 1500) {
+    errors.primaryConcern = 'Primary concern must be 1500 characters or less';
   }
-  if (form.cycleLength && (Number(form.cycleLength) < 15 || Number(form.cycleLength) > 90)) {
+  if (form.cycleLength && !isFiniteNumber(form.cycleLength)) {
+    errors.cycleLength = 'Cycle length must be a number';
+  } else if (
+    form.cycleLength &&
+    (Number(form.cycleLength) < 15 || Number(form.cycleLength) > 90)
+  ) {
     errors.cycleLength = 'Cycle length should be between 15 and 90 days';
+  }
+  if (form.conditions.includes('other') && !form.conditionsOther.trim()) {
+    errors.conditionsOther = 'Please specify your other condition(s)';
+  }
+  if (form.conditionsOther.trim().length > 500) {
+    errors.conditionsOther = 'Other conditions must be 500 characters or less';
+  }
+  if (form.medications.trim().length > 1500) {
+    errors.medications = 'Medications must be 1500 characters or less';
+  }
+  if (
+    form.labAMH &&
+    (!isFiniteNumber(form.labAMH) || Number(form.labAMH) < 0 || Number(form.labAMH) > 25)
+  ) {
+    errors.labAMH = 'AMH should be between 0 and 25 ng/mL';
+  }
+  if (
+    form.labTSH &&
+    (!isFiniteNumber(form.labTSH) || Number(form.labTSH) < 0 || Number(form.labTSH) > 25)
+  ) {
+    errors.labTSH = 'TSH should be between 0 and 25 mIU/L';
+  }
+  if (
+    form.labProgesterone &&
+    (!isFiniteNumber(form.labProgesterone) ||
+      Number(form.labProgesterone) < 0 ||
+      Number(form.labProgesterone) > 80)
+  ) {
+    errors.labProgesterone = 'Progesterone should be between 0 and 80 ng/mL';
   }
   return errors;
 }
@@ -167,6 +219,7 @@ export default function IntakeForm({ onSubmit }) {
               placeholder="First name"
               value={form.name}
               onChange={(e) => update('name', e.target.value)}
+              maxLength={80}
               className="mt-1.5"
             />
             <FieldError message={errors.name} />
@@ -196,6 +249,7 @@ export default function IntakeForm({ onSubmit }) {
               placeholder={'e.g. 5\'4" or 163 cm'}
               value={form.height}
               onChange={(e) => update('height', e.target.value)}
+              maxLength={120}
               className="mt-1.5"
             />
           </div>
@@ -206,6 +260,7 @@ export default function IntakeForm({ onSubmit }) {
               placeholder="e.g. 135 lbs or 61 kg"
               value={form.weight}
               onChange={(e) => update('weight', e.target.value)}
+              maxLength={120}
               className="mt-1.5"
             />
           </div>
@@ -300,12 +355,16 @@ export default function IntakeForm({ onSubmit }) {
             />
           </div>
           {form.conditions.includes('other') && (
-            <Input
-              placeholder="Please specify other condition(s)"
-              value={form.conditionsOther}
-              onChange={(e) => update('conditionsOther', e.target.value)}
-              className="mt-3"
-            />
+            <div>
+              <Input
+                placeholder="Please specify other condition(s)"
+                value={form.conditionsOther}
+                onChange={(e) => update('conditionsOther', e.target.value)}
+                maxLength={500}
+                className="mt-3"
+              />
+              <FieldError message={errors.conditionsOther} />
+            </div>
           )}
         </div>
 
@@ -316,9 +375,11 @@ export default function IntakeForm({ onSubmit }) {
             placeholder="List any medications, supplements, or vitamins you're currently taking (e.g. prenatal, CoQ10, letrozole, metformin...)"
             value={form.medications}
             onChange={(e) => update('medications', e.target.value)}
+            maxLength={1500}
             className="mt-1.5"
             rows={3}
           />
+          <FieldError message={errors.medications} />
         </div>
 
         <div>
@@ -356,6 +417,7 @@ export default function IntakeForm({ onSubmit }) {
                   onChange={(e) => update('labAMH', e.target.value)}
                   className="mt-1.5"
                 />
+                <FieldError message={errors.labAMH} />
               </div>
               <div>
                 <Label htmlFor="labTSH">TSH (mIU/L)</Label>
@@ -369,6 +431,7 @@ export default function IntakeForm({ onSubmit }) {
                   onChange={(e) => update('labTSH', e.target.value)}
                   className="mt-1.5"
                 />
+                <FieldError message={errors.labTSH} />
               </div>
               <div>
                 <Label htmlFor="labProgesterone">Progesterone (ng/mL)</Label>
@@ -382,6 +445,7 @@ export default function IntakeForm({ onSubmit }) {
                   onChange={(e) => update('labProgesterone', e.target.value)}
                   className="mt-1.5"
                 />
+                <FieldError message={errors.labProgesterone} />
               </div>
             </div>
           </CardContent>
@@ -404,6 +468,7 @@ export default function IntakeForm({ onSubmit }) {
             placeholder="e.g. I'm not sure if I ovulated this cycle — my PdG seems low. Is my luteal phase long enough? Should I be concerned about the double LH surge?"
             value={form.primaryConcern}
             onChange={(e) => update('primaryConcern', e.target.value)}
+            maxLength={1500}
             className="mt-1.5"
             rows={4}
           />

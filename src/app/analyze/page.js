@@ -131,8 +131,8 @@ export default function AnalyzePage() {
             <CardHeader>
               <CardTitle>Step 2: Upload Your Inito Chart</CardTitle>
               <p className="text-sm text-muted-foreground">
-                Export your chart from the Inito app as a PDF and upload it below. We&apos;ll
-                analyze both the hormone chart and data table.
+                Upload either your exported Inito PDF or a clear screenshot from your phone.
+                We&apos;ll analyze the hormone chart (and data table when available).
               </p>
             </CardHeader>
             <CardContent>

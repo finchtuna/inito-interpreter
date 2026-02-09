@@ -6,6 +6,15 @@ import { Card, CardContent } from '@/components/ui/card';
 import { FileUp, X, FileText, AlertCircle, Loader2 } from 'lucide-react';
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+const SUPPORTED_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
+
+function isPdfFile(file) {
+  return file?.type === 'application/pdf';
+}
+
+function isImageFile(file) {
+  return SUPPORTED_IMAGE_TYPES.has(file?.type);
+}
 
 export default function PdfUploader({ onUpload, isAnalyzing = false }) {
   const [file, setFile] = useState(null);
@@ -17,7 +26,9 @@ export default function PdfUploader({ onUpload, isAnalyzing = false }) {
 
   const validateFile = (f) => {
     if (!f) return 'No file selected';
-    if (f.type !== 'application/pdf') return 'Please upload a PDF file';
+    if (!isPdfFile(f) && !isImageFile(f)) {
+      return 'Please upload a PDF or image file (PNG, JPG, WEBP)';
+    }
     if (f.size > MAX_FILE_SIZE) return 'File is too large (max 10 MB)';
     return null;
   };
@@ -35,11 +46,11 @@ export default function PdfUploader({ onUpload, isAnalyzing = false }) {
     setPreviews([]);
 
     try {
-      const { parsePdf } = await import('@/lib/parsePdf');
-      const result = await parsePdf(f);
+      const { parsePdf, parseImageFile } = await import('@/lib/parsePdf');
+      const result = isPdfFile(f) ? await parsePdf(f) : await parseImageFile(f);
 
       if (result.pageCount < 1) {
-        setError('This PDF appears to be empty');
+        setError('This file appears to be empty');
         setFile(null);
         setParsing(false);
         return;
@@ -48,8 +59,10 @@ export default function PdfUploader({ onUpload, isAnalyzing = false }) {
       setPreviews(result.pages);
       setParsing(false);
     } catch (err) {
-      console.error('PDF parse error:', err);
-      setError('Could not read this PDF. Please try exporting it again from the Inito app.');
+      console.error('File parse error:', err);
+      setError(
+        'Could not read this file. Please re-export from Inito or upload a clear screenshot.',
+      );
       setFile(null);
       setParsing(false);
     }
@@ -114,7 +127,7 @@ export default function PdfUploader({ onUpload, isAnalyzing = false }) {
           <input
             ref={inputRef}
             type="file"
-            accept="application/pdf"
+            accept="application/pdf,image/png,image/jpeg,image/webp"
             onChange={handleFileInput}
             className="hidden"
           />
@@ -122,10 +135,10 @@ export default function PdfUploader({ onUpload, isAnalyzing = false }) {
             className={`mx-auto mb-4 h-10 w-10 ${dragActive ? 'text-primary' : 'text-muted-foreground'}`}
           />
           <p className="text-base font-medium">
-            {dragActive ? 'Drop your PDF here' : 'Drag and drop your Inito PDF'}
+            {dragActive ? 'Drop your file here' : 'Drag and drop your Inito PDF or screenshot'}
           </p>
           <p className="mt-1.5 text-sm text-muted-foreground">
-            or click to browse (PDF only, max 10 MB)
+            or click to browse (PDF, PNG, JPG, WEBP - max 10 MB)
           </p>
         </div>
       )}
@@ -197,9 +210,9 @@ export default function PdfUploader({ onUpload, isAnalyzing = false }) {
             <Card className="border-primary/20 bg-primary/5">
               <CardContent className="px-4 pb-3 pt-3">
                 <p className="text-sm text-muted-foreground">
-                  <strong className="text-foreground">Tip:</strong> Inito exports usually have 2
-                  pages (chart + data table). If your PDF only has 1 page, the analysis will be
-                  based on the chart image alone.
+                  <strong className="text-foreground">Tip:</strong> A screenshot upload is fully
+                  supported. If only one page/image is provided, analysis will use the chart image
+                  alone.
                 </p>
               </CardContent>
             </Card>
