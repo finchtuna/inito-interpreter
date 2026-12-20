@@ -1,0 +1,163 @@
+[
+  {
+    "id": "ovulatory",
+    "title": "Normal Ovulatory Cycle (31 y/o · 4–6 mo TTC)",
+    "output": {
+      "pattern": "OVULATORY_CONFIRMED",
+      "stats": {
+        "maxE3g": 310,
+        "maxLh": 24.5,
+        "maxPdg": 14.2,
+        "peakCount": 1,
+        "firstPeakCd": 14,
+        "ovulationConfirmed": true,
+        "estLutealDays": 13
+      },
+      "report": {
+        "chartSummary": "Ovulatory-appearing cycle: E3G rose cleanly before a Beta-LH surge on CD14, followed by a sustained PdG rise peaking at 14.2 ug/mL.",
+        "hormoneBreakdown": "Peak E3G: 310 ng/mL · Peak Beta-LH: 24.5 mIU/mL (1 surge) · Peak PdG: 14.2 ug/mL.",
+        "ovulationAssessment": "Likely ovulated (~CD15): 3 post-peak readings showed sustained PdG elevation (≥5 ug/mL).",
+        "fertilityWindow": "Fertile window opened around CD10 (E3G rise) and peaked on CD14 (LH surge). Highest conception probability is typically the 2–3 days leading up to and including Peak day.",
+        "personalizedInsights": [
+          "No medication conflicts or abnormal intake labs flagged for this profile."
+        ],
+        "initoLimitations": [
+          "Inito measures urine metabolites (E3G, PdG), not serum estradiol or progesterone blood levels.",
+          "Urine metabolite numbers are not directly interchangeable with serum lab reference ranges.",
+          "Low urine PdG on Inito does NOT prove low serum progesterone; confirm with a 7-DPO serum progesterone lab if concerned.",
+          "A 'Peak' reading detects an LH surge, not confirmed ovulation—ovulation is only suggested by a subsequent sustained PdG rise.",
+          "First-morning urine timing, hydration status, and urine concentration can shift readings.",
+          "Inito is a consumer wellness monitor, not an FDA-cleared diagnostic test. Educational guidance only—never a medical diagnosis."
+        ],
+        "whenToSeeDoctor": [
+          "No urgent red flags identified in this cycle. Consult your OB/GYN if cycles become irregular or pregnancy does not occur within guideline timelines (12 mo if <35; 6 mo if ≥35)."
+        ],
+        "pharmacistNotes": [
+          "Prenatal/folic acid supplementation is documented—continue daily throughout preconception."
+        ]
+      }
+    }
+  },
+  {
+    "id": "pcos",
+    "title": "PCOS Multi-Peak / Anovulatory Pattern (29 y/o · Irregular)",
+    "output": {
+      "pattern": "MULTI_PEAK_ANOVULATORY",
+      "stats": {
+        "maxE3g": 168,
+        "maxLh": 18.2,
+        "maxPdg": 2.1,
+        "peakCount": 3,
+        "firstPeakCd": 12,
+        "ovulationConfirmed": false,
+        "estLutealDays": 29
+      },
+      "report": {
+        "chartSummary": "Multiple LH peaks detected (3 surges, max 18.2 mIU/mL) without a sustained PdG confirmation rise (max PdG 2.1 ug/mL).",
+        "hormoneBreakdown": "Peak E3G: 168 ng/mL · Peak Beta-LH: 18.2 mIU/mL (3 surges) · Peak PdG: 2.1 ug/mL.",
+        "ovulationAssessment": "Ovulation NOT confirmed on urine PdG (max 2.1 ug/mL after surge). Consider repeat cycle tracking or a 7-DPO serum progesterone lab.",
+        "fertilityWindow": "Fertile window opened around CD12 (E3G rise) and peaked on CD12 (LH surge). Highest conception probability is typically the 2–3 days leading up to and including Peak day.",
+        "personalizedInsights": [
+          "PCOS / Multi-Peak LH Pattern: Elevated baseline LH or repeated LH surges without a sustained PdG rise are common in PCOS—a 'Peak' reading alone does not guarantee egg release."
+        ],
+        "initoLimitations": [
+          "Inito measures urine metabolites (E3G, PdG), not serum estradiol or progesterone blood levels.",
+          "Urine metabolite numbers are not directly interchangeable with serum lab reference ranges.",
+          "Low urine PdG on Inito does NOT prove low serum progesterone; confirm with a 7-DPO serum progesterone lab if concerned.",
+          "A 'Peak' reading detects an LH surge, not confirmed ovulation—ovulation is only suggested by a subsequent sustained PdG rise.",
+          "First-morning urine timing, hydration status, and urine concentration can shift readings.",
+          "Inito is a consumer wellness monitor, not an FDA-cleared diagnostic test. Educational guidance only—never a medical diagnosis."
+        ],
+        "whenToSeeDoctor": [
+          "No sustained urine PdG rise confirmed ovulation in this chart—if this repeats over 2–3 cycles, request a mid-luteal serum progesterone test."
+        ],
+        "pharmacistNotes": [
+          "Ask your clinician whether tracked cycle monitoring, letrozole (first-line ovulation induction in PCOS), or myo-inositol is appropriate.",
+          "Standard preconception care: verify daily prenatal vitamin containing 400–800 mcg folic acid started at least 1 month before conception."
+        ]
+      }
+    }
+  },
+  {
+    "id": "short-luteal",
+    "title": "Short Luteal Phase + Age 36 / TSH 3.4 (ASRM Referral Trigger)",
+    "output": {
+      "pattern": "OVULATORY_SHORT_LUTEAL",
+      "stats": {
+        "maxE3g": 245,
+        "maxLh": 19.4,
+        "maxPdg": 6.9,
+        "peakCount": 1,
+        "firstPeakCd": 17,
+        "ovulationConfirmed": true,
+        "estLutealDays": 7
+      },
+      "report": {
+        "chartSummary": "Ovulation likely occurred around CD18, but the estimated luteal phase (~7 days) is shorter than typical (10–14 days).",
+        "hormoneBreakdown": "Peak E3G: 245 ng/mL · Peak Beta-LH: 19.4 mIU/mL (1 surge) · Peak PdG: 6.9 ug/mL.",
+        "ovulationAssessment": "Likely ovulated (~CD18): 2 post-peak readings showed sustained PdG elevation (≥5 ug/mL).",
+        "fertilityWindow": "Fertile window opened around CD15 (E3G rise) and peaked on CD17 (LH surge). Highest conception probability is typically the 2–3 days leading up to and including Peak day.",
+        "personalizedInsights": [
+          "Preconception Thyroid Check: Reported TSH is 3.4 mIU/L. For patients on levothyroxine or actively TTC, many obstetric/endocrine guidelines target TSH < 2.5 mIU/L."
+        ],
+        "initoLimitations": [
+          "Inito measures urine metabolites (E3G, PdG), not serum estradiol or progesterone blood levels.",
+          "Urine metabolite numbers are not directly interchangeable with serum lab reference ranges.",
+          "Low urine PdG on Inito does NOT prove low serum progesterone; confirm with a 7-DPO serum progesterone lab if concerned.",
+          "A 'Peak' reading detects an LH surge, not confirmed ovulation—ovulation is only suggested by a subsequent sustained PdG rise.",
+          "First-morning urine timing, hydration status, and urine concentration can shift readings.",
+          "Inito is a consumer wellness monitor, not an FDA-cleared diagnostic test. Educational guidance only—never a medical diagnosis."
+        ],
+        "whenToSeeDoctor": [
+          "Review TSH (3.4 mIU/L) with your OB/GYN or endocrinologist for preconception levothyroxine dose optimization.",
+          "Estimated luteal phase is ~7 days (ovulation ~CD18 in a 25-day cycle; <10 days warrants clinician review + 7-DPO serum progesterone).",
+          "ASRM Guideline Referral: Age 36 (≥35) with ≥6 months TTC meets criteria for a fertility evaluation (don't wait a full year)."
+        ],
+        "pharmacistNotes": [
+          "Standard preconception care: verify daily prenatal vitamin containing 400–800 mcg folic acid started at least 1 month before conception.",
+          "Administration timing: separate levothyroxine from prenatal iron/calcium by at least 4 hours to prevent absorption interference."
+        ]
+      }
+    }
+  },
+  {
+    "id": "nsaid-trap",
+    "title": "Medication Interaction: Daily Ibuprofen During Fertile Window (33 y/o)",
+    "output": {
+      "pattern": "LH_SURGE_UNCONFIRMED_PDG",
+      "stats": {
+        "maxE3g": 295,
+        "maxLh": 21.8,
+        "maxPdg": 2.8,
+        "peakCount": 1,
+        "firstPeakCd": 14,
+        "ovulationConfirmed": false,
+        "estLutealDays": 14
+      },
+      "report": {
+        "chartSummary": "Single LH surge detected on CD14 (max 21.8 mIU/mL), but urine PdG remained flat (max 2.8 ug/mL) without confirming ovulation.",
+        "hormoneBreakdown": "Peak E3G: 295 ng/mL · Peak Beta-LH: 21.8 mIU/mL (1 surge) · Peak PdG: 2.8 ug/mL.",
+        "ovulationAssessment": "Ovulation NOT confirmed on urine PdG (max 2.8 ug/mL after surge). Consider repeat cycle tracking or a 7-DPO serum progesterone lab.",
+        "fertilityWindow": "Fertile window opened around CD11 (E3G rise) and peaked on CD14 (LH surge). Highest conception probability is typically the 2–3 days leading up to and including Peak day.",
+        "personalizedInsights": [
+          "Medication Interaction Flag: Regular NSAID use around the fertile window can inhibit prostaglandin-mediated follicular rupture (luteinized unruptured follicle syndrome), causing an LH surge without PdG rise."
+        ],
+        "initoLimitations": [
+          "Inito measures urine metabolites (E3G, PdG), not serum estradiol or progesterone blood levels.",
+          "Urine metabolite numbers are not directly interchangeable with serum lab reference ranges.",
+          "Low urine PdG on Inito does NOT prove low serum progesterone; confirm with a 7-DPO serum progesterone lab if concerned.",
+          "A 'Peak' reading detects an LH surge, not confirmed ovulation—ovulation is only suggested by a subsequent sustained PdG rise.",
+          "First-morning urine timing, hydration status, and urine concentration can shift readings.",
+          "Inito is a consumer wellness monitor, not an FDA-cleared diagnostic test. Educational guidance only—never a medical diagnosis."
+        ],
+        "whenToSeeDoctor": [
+          "No sustained urine PdG rise confirmed ovulation in this chart—if this repeats over 2–3 cycles, request a mid-luteal serum progesterone test."
+        ],
+        "pharmacistNotes": [
+          "Discuss switching periovulatory pain relief from NSAIDs to acetaminophen or non-drug measures while trying to conceive.",
+          "Standard preconception care: verify daily prenatal vitamin containing 400–800 mcg folic acid started at least 1 month before conception."
+        ]
+      }
+    }
+  }
+]

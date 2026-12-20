@@ -1,0 +1,7 @@
+=== Verifying Inito Fertility Hormone Interpreter Guardrails ===
+  [PASS] Layer 1 — Intake validation rejects invalid age (<14 or >60) and out-of-range TSH
+  [PASS] Layer 2a — Normal ovulatory cycle confirms ovulation + sustained PdG
+  [PASS] Layer 2b — PCOS multi-peak cycle flags MULTI_PEAK_ANOVULATORY
+  [PASS] Layer 2c — Short luteal + Age 36 + TSH 3.4 triggers ASRM referral + TSH + levothyroxine timing
+  [PASS] Layer 2d — Daily Ibuprofen triggers NSAID ovulation-blunting pharmacist alert
+  [PASS] Layer 3 — All 6 mandatory Inito clinical limitations ALWAYS present in every report

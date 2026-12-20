@@ -1,0 +1,65 @@
+:root {
+  --bg: #ffffff;
+  --subtle: #f8fafc;
+  --bd: #e2e8f0;
+  --bd2: #cbd5e1;
+  --ink: #0f172a;
+  --ink2: #334155;
+  --muted: #64748b;
+  --accent: #6d28d9;
+  --g-bg: #ecfdf5; --g-fg: #065f46; --g-bd: #a7f3d0;
+  --a-bg: #fffbeb; --a-fg: #92400e; --a-bd: #fde68a;
+  --r-bg: #fef2f2; --r-fg: #991b1b; --r-bd: #fecaca;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+.page { max-width: 1040px; margin: 0 auto; padding: 18px 20px 44px; }
+
+.header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--bd); margin-bottom: 14px; flex-wrap: wrap; }
+.header-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.btn { background: var(--bg); border: 1px solid var(--bd2); color: var(--ink2); border-radius: 6px; padding: 5px 11px; font-size: 12.5px; font-weight: 500; cursor: pointer; }
+.btn:hover { background: var(--subtle); color: var(--ink); }
+
+.controls { border: 1px solid var(--bd); border-radius: 8px; padding: 14px; background: var(--subtle); margin-bottom: 14px; }
+.intake-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
+.intake-grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.field select, .field input { height: 36px; width: 100%; padding: 0 10px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--bd2); border-radius: 6px; outline: none; }
+.field select:focus, .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1); }
+.chk-row { display: flex; gap: 14px; align-items: center; height: 36px; }
+.chk { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink2); cursor: pointer; }
+
+.chart-card { border: 1px solid var(--bd); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; background: var(--bg); }
+.chart-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12.5px; }
+.legend { display: flex; gap: 12px; font-size: 12px; color: var(--ink2); }
+.lg-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+.chart-svg { width: 100%; height: 180px; display: block; }
+
+.banner { border-radius: 8px; padding: 11px 14px; margin-bottom: 14px; border: 1px solid; }
+.banner-green { background: var(--g-bg); border-color: var(--g-bd); color: var(--g-fg); }
+.banner-amber { background: var(--a-bg); border-color: var(--a-bd); color: var(--a-fg); }
+.banner-red { background: var(--r-bg); border-color: var(--r-bd); color: var(--r-fg); }
+.banner-title { font-weight: 700; font-size: 14.5px; }
+.banner-sub { font-size: 13px; margin-top: 2px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.card { border: 1px solid var(--bd); border-radius: 8px; padding: 12px 14px; background: var(--bg); }
+.card.muted { background: var(--subtle); }
+.card h3 { margin: 0 0 6px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.card p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+.card ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink2); }
+.card li { margin-bottom: 4px; }
+
+.footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--bd); font-size: 12px; color: var(--muted); }
+
+@media (max-width: 780px) {
+  .intake-grid, .intake-grid2, .grid2 { grid-template-columns: 1fr; }
+}
+@media print {
+  .btn { display: none !important; }
+  .page { padding: 0; max-width: 100%; }
+}

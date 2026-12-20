@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inito Fertility Hormone Interpreter — Pharmacist Guardrails</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-left">
+        <span class="title">Inito Hormone Chart Interpreter</span>
+        <span class="meta">Women's Health Pharmacist Pattern Analysis · Deterministic Clinical Guardrails</span>
+      </div>
+      <button type="button" class="btn" id="printBtn">Print Report</button>
+    </header>
+
+    <section class="controls" aria-label="Cycle selector and patient context">
+      <div class="field" style="margin-bottom:10px;">
+        <label for="sampleSelect">1. Select Sample Inito Cycle Chart (Synthetic)</label>
+        <select id="sampleSelect"></select>
+      </div>
+
+      <div class="intake-grid">
+        <div class="field">
+          <label for="ageInput">Age (14–60)</label>
+          <input type="number" id="ageInput" min="14" max="60" />
+        </div>
+        <div class="field">
+          <label for="cycleLenInput">Cycle Length (days)</label>
+          <input type="number" id="cycleLenInput" min="15" max="90" />
+        </div>
+        <div class="field">
+          <label for="ttcSelect">TTC Duration</label>
+          <select id="ttcSelect">
+            <option value="just_started">Just started</option>
+            <option value="1_3_months">1–3 months</option>
+            <option value="4_6_months">4–6 months</option>
+            <option value="7_12_months">7–12 months</option>
+            <option value="1_2_years">1–2 years</option>
+            <option value="2_plus_years">2+ years</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tshInput">TSH (mIU/L, optional)</label>
+          <input type="number" id="tshInput" step="0.1" min="0" max="25" />
+        </div>
+      </div>
+
+      <div class="intake-grid2">
+        <div class="field">
+          <label for="medsInput">Current Medications / Supplements (live interaction check)</label>
+          <input type="text" id="medsInput" placeholder="e.g., Ibuprofen 400 mg BID, Levothyroxine 50 mcg, Prenatal vitamin" />
+        </div>
+        <div class="field" style="justify-content:end;">
+          <label>Conditions</label>
+          <div class="chk-row">
+            <label class="chk"><input type="checkbox" class="cond-chk" value="pcos" /> PCOS</label>
+            <label class="chk"><input type="checkbox" class="cond-chk" value="hypothyroid" /> Hypothyroid</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart-card" id="chartSlot"></section>
+    <main id="reportRoot"></main>
+
+    <footer class="footer">
+      Educational decision-support prototype created from a clinical pharmacist perspective. Urine metabolites (E3G, PdG) are not serum lab values; Inito is a consumer wellness monitor, not an FDA-cleared diagnostic.
+    </footer>
+  </div>
+
+  <script src="data/sample_cycles.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
